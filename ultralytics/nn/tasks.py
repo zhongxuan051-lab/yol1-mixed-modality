@@ -24,6 +24,7 @@ from ultralytics.nn.modules import (
     SPPF,
     AConv,
     ADown,
+    Add,
     Bottleneck,
     BottleneckCSP,
     C2f,
@@ -33,6 +34,7 @@ from ultralytics.nn.modules import (
     C3Ghost,
     C3k2,
     C3x,
+    CAA_HSFPN,
     CBFuse,
     CBLinear,
     Classify,
@@ -49,6 +51,7 @@ from ultralytics.nn.modules import (
     HGBlock,
     HGStem,
     ImagePoolingAttn,
+    Multiply,
     Pose,
     RepC3,
     RepConv,
@@ -989,6 +992,7 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             C3,
             C3TR,
             C3Ghost,
+            nn.Conv2d,
             nn.ConvTranspose2d,
             DWConvTranspose2d,
             C3x,
@@ -1039,6 +1043,13 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             c2 = args[1] if args[3] else args[1] * 4
         elif m is nn.BatchNorm2d:
             args = [ch[f]]
+        elif m is CAA_HSFPN:
+            c2 = ch[f]
+            args = [c2, *args]
+        elif m is Add:
+            c2 = ch[f[-1]]
+        elif m is Multiply:
+            c2 = ch[f[0]]
         elif m is Concat:
             c2 = sum(ch[x] for x in f)
         elif m in {Detect, WorldDetect, Segment, Pose, OBB, ImagePoolingAttn, v10Detect}:

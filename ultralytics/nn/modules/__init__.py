@@ -57,6 +57,7 @@ from .block import (
     ResNetLayer,
     SCDown,
 )
+from .caa_hsfpn import Add, CAA_HSFPN, Multiply
 from .conv import (
     CBAM,
     ChannelAttention,
@@ -87,6 +88,9 @@ from .transformer import (
 )
 
 __all__ = (
+    "Add",
+    "CAA_HSFPN",
+    "Multiply",
     "Conv",
     "Conv2",
     "LightConv",
