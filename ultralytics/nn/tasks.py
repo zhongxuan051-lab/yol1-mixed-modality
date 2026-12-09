@@ -39,6 +39,7 @@ from ultralytics.nn.modules import (
     Concat,
     Conv,
     Conv2,
+    ConvGN,
     ConvTranspose,
     Detect,
     DWConv,
@@ -965,6 +966,7 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
         if m in {
             Classify,
             Conv,
+            ConvGN,
             ConvTranspose,
             GhostConv,
             Bottleneck,
