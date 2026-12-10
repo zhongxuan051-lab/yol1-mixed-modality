@@ -73,6 +73,7 @@ from .conv import (
     SpatialAttention,
 )
 from .head import OBB, Classify, Detect, Pose, RTDETRDecoder, Segment, WorldDetect, v10Detect
+from .lscsbd import Detect_LSCSBD
 from .transformer import (
     AIFI,
     MLP,
@@ -126,6 +127,7 @@ __all__ = (
     "BottleneckCSP",
     "Proto",
     "Detect",
+    "Detect_LSCSBD",
     "Segment",
     "Pose",
     "Classify",
