@@ -73,6 +73,7 @@ from .conv import (
     SpatialAttention,
 )
 from .head import OBB, Classify, Detect, Pose, RTDETRDecoder, Segment, WorldDetect, v10Detect
+from .spdconv import SPDConv
 from .transformer import (
     AIFI,
     MLP,
@@ -109,6 +110,7 @@ __all__ = (
     "HGStem",
     "SPP",
     "SPPF",
+    "SPDConv",
     "C1",
     "C2",
     "C3",
